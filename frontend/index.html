@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ADAPTIVE-X — Adaptive Knowledge Transfer Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">ADAPTIVE-X</div>
+          <div class="subtitle">Adaptive Knowledge Transfer Engine</div>
+        </div>
+        <div class="status-actions">
+          <div class="system-status"><span class="dot ready"></span> SYSTEM READY</div>
+          <div class="buttons">
+            <button id="viewBtn" class="btn ghost">VIEW EXPERIMENT</button>
+            <button id="runBtn" class="btn primary">RUN ADAPTIVE-X</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- HERO / Command Center -->
+        <section class="hero-card glass hero-premium">
+          <div class="hero-content">
+            <div class="hero-left">
+              <h1 class="hero-title">More data isn't always better.</h1>
+              <p class="hero-sub">ADAPTIVE-X evaluates external knowledge before transferring it, detecting incompatible sources and preventing harmful transfer.</p>
+              <div class="hero-meta">
+                <div class="meta-item"><strong>Target</strong><span>60 samples</span></div>
+                <div class="meta-item"><strong>Sources</strong><span>2</span></div>
+                <div class="meta-item"><strong>Threshold</strong><span>80%</span></div>
+              </div>
+            </div>
+            <div class="hero-right">
+              <div class="command-panel">
+                <div class="panel-title">Command Center</div>
+                <div class="panel-actions">
+                  <button id="runBtn2" class="btn primary large">RUN ADAPTIVE-X</button>
+                  <button id="viewBtn2" class="btn ghost">VIEW EXPERIMENT</button>
+                </div>
+                <div class="panel-note muted">Click <strong>RUN ADAPTIVE-X</strong> to begin the experiment pipeline and reveal source intelligence.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISUAL PIPELINE -->
+        <section class="pipeline-premium">
+          <h2>Experiment Pipeline</h2>
+          <div class="pipeline-visual" id="pipelineVisual">
+            <div class="node" data-step="Target Dataset">Target Dataset</div>
+            <div class="arrow">↓</div>
+            <div class="node" data-step="Source Discovery">Source Discovery</div>
+            <div class="arrow">↓</div>
+            <div class="node" data-step="Compatibility Analysis">Compatibility Analysis</div>
+            <div class="arrow">↓</div>
+            <div class="node" data-step="Similarity Scoring">Similarity Scoring</div>
+            <div class="arrow">↓</div>
+            <div class="node" data-step="Source Ranking">Source Ranking</div>
+            <div class="arrow">↓</div>
+            <div class="node decision" data-step="TRANSFER DECISION">TRANSFER DECISION</div>
+            <div class="arrow">↓</div>
+            <div class="node" data-step="Selective Transfer">Selective Transfer</div>
+            <div class="arrow">↓</div>
+            <div class="node" data-step="Model Evaluation">Model Evaluation</div>
+          </div>
+          <div class="pipeline-log" id="pipelineLog">Idle</div>
+        </section>
+
+        <!-- SOURCE INTELLIGENCE -->
+        <section class="source-intel">
+          <h2>SOURCE INTELLIGENCE</h2>
+          <div class="sources-grid">
+            <div class="source-large accepted">
+              <div class="source-head">
+                <div class="title">SOURCE_RELATED</div>
+                <div class="compat-score">Compatibility <strong>94.62%</strong></div>
+              </div>
+              <div class="meter" data-value="94.62"></div>
+              <div class="source-stats">
+                <div>Feature Distribution <span>88.19%</span></div>
+                <div>Feature → Target Relationship <span>98.90%</span></div>
+              </div>
+              <div class="decision">✓ TRANSFER</div>
+            </div>
+
+            <div class="source-large rejected">
+              <div class="source-head">
+                <div class="title">SOURCE_UNRELATED</div>
+                <div class="compat-score">Compatibility <strong>61.90%</strong></div>
+              </div>
+              <div class="meter" data-value="61.90"></div>
+              <div class="source-stats">
+                <div>Feature Distribution <span>89.93%</span></div>
+                <div>Feature → Target Relationship <span>43.21%</span></div>
+              </div>
+              <div class="reason muted">Relationship mismatch detected</div>
+              <div class="decision">✕ BLOCK</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEGATIVE TRANSFER VISUALIZATION -->
+        <section class="negative-transfer glass">
+          <h2>THE COST OF BLIND TRANSFER</h2>
+          <div class="neg-grid">
+            <div class="neg-left">
+              <div class="neg-item">LOCAL-ONLY<br><span class="big">84.09% R²</span></div>
+              <div class="arrow-large">↓</div>
+              <div class="neg-item muted">NAIVE GLOBAL MIXING<br><span class="big">55.41% R²</span></div>
+              <div class="neg-impact">−34.0% relative performance</div>
+              <div class="explain muted">Adding more data without compatibility analysis caused performance degradation in this controlled experiment.</div>
+            </div>
+            <div class="neg-right">
+              <div class="neg-conclusion">ADAPTIVE-X<br><span class="big highlight">92.77% R²</span></div>
+              <div class="gain">+10.3% vs local baseline</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PERFORMANCE LAB -->
+        <section class="performance-lab">
+          <h2>PERFORMANCE LAB</h2>
+          <div class="perf-panel">
+            <div class="perf-chart card glass">
+              <canvas id="perfChart"></canvas>
+            </div>
+            <div class="perf-metrics">
+              <div class="model-card">
+                <div class="m-title">LOCAL</div>
+                <div class="m-score">84.09%</div>
+                <div class="m-sub">MAE <strong>1.0029</strong> • RMSE <strong>1.2687</strong></div>
+              </div>
+              <div class="model-card muted-card">
+                <div class="m-title">NAIVE</div>
+                <div class="m-score">55.41%</div>
+                <div class="m-sub">MAE <strong>1.8396</strong> • RMSE <strong>2.1238</strong></div>
+              </div>
+              <div class="model-card highlight-card">
+                <div class="m-title">ADAPTIVE-X</div>
+                <div class="m-score">92.77%</div>
+                <div class="m-sub">MAE <strong>0.7606</strong> • RMSE <strong>0.8554</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DECISION ENGINE -->
+        <section class="decision-engine glass">
+          <h2>TRANSFER DECISION ENGINE</h2>
+          <div class="decision-grid">
+            <div class="threshold">
+              <div class="label">Similarity Threshold</div>
+              <div class="slider-wrap">
+                <input id="thresholdSlider" type="range" min="0" max="100" value="80">
+                <div class="threshold-value"><span id="thresholdVal">80</span>%</div>
+              </div>
+            </div>
+            <div class="examples">
+              <div class="example"><div>source_related <strong>94.62%</strong> &gt; 80% → ✓ ACCEPT</div></div>
+              <div class="example"><div>source_unrelated <strong>61.90%</strong> &lt; 80% → ✕ REJECT</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KNOWLEDGE FLOW -->
+        <section class="knowledge-flow">
+          <h2>KNOWLEDGE FLOW</h2>
+          <div class="flow-compare">
+            <div class="flow-left glass">
+              <div class="flow-title">Blind Mixing</div>
+              <div class="flow-body">642 samples → BLIND MIXING → 55.41% R²</div>
+            </div>
+            <div class="flow-right glass">
+              <div class="flow-title">Selective Transfer</div>
+              <div class="flow-body">42 target training samples + 284 selected source samples → SELECTIVE TRANSFER → 92.77% R²</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- REAL WORLD APPLICATION -->
+        <section class="where-fit">
+          <h2>WHERE ADAPTIVE-X FITS</h2>
+          <div class="where-grid">
+            <div class="where-card glass">SOFTWARE DEVELOPMENT<br><span class="muted">Reuse knowledge from previous projects without blindly mixing irrelevant historical data.</span></div>
+            <div class="where-card glass">ENTERPRISE ML<br><span class="muted">Select compatible organizational datasets before training new models.</span></div>
+            <div class="where-card glass">NEW DEVELOPERS<br><span class="muted">Reuse existing organizational knowledge safely and intelligently.</span></div>
+            <div class="where-card glass">LEAD ENGINEERS<br><span class="muted">Turn data reuse into a measurable engineering decision.</span></div>
+          </div>
+        </section>
+
+        <!-- TECHNICAL TRANSPARENCY -->
+        <section class="tech-transparency glass">
+          <h2>TECHNICAL TRANSPARENCY</h2>
+          <details>
+            <summary>Show technical details</summary>
+            <div class="tech-body">
+              <ul>
+                <li>Model: Ridge Regression</li>
+                <li>Target: 60 samples</li>
+                <li>Train: 42</li>
+                <li>Validation: 9</li>
+                <li>Test: 9</li>
+                <li>Seed: 42</li>
+                <li>Similarity: 40% Feature Distribution, 60% Feature-to-Target Relationship</li>
+                <li>Dataset: Controlled synthetic demonstration</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+      </main>
+
+      <footer class="footer">
+        <div>ADAPTIVE-X • Adaptive Knowledge Transfer Engine</div>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
